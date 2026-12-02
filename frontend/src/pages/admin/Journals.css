@@ -1,0 +1,246 @@
+.admin-journals {
+  width: 100%;
+}
+
+.admin-journals__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 35px;
+}
+
+.admin-journals__header > div > span {
+  color: #8a9290;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.admin-journals__header h2 {
+  margin: 10px 0;
+  font-size: 2rem;
+  color: #1f2424;
+}
+
+.admin-journals__header p {
+  margin: 0;
+  color: #687371;
+}
+
+.admin-journals__header button,
+.admin-journals__empty button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #083c3c;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-journals__summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.admin-journals__summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid #e0e4e1;
+  border-radius: 9px;
+  background: white;
+}
+
+.admin-journals__summary span {
+  color: #687371;
+  font-size: 0.9rem;
+}
+
+.admin-journals__summary strong {
+  color: #083c3c;
+  font-size: 1.8rem;
+}
+
+.admin-journals__list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-journals__card {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid #e0e4e1;
+  border-radius: 9px;
+  background: white;
+}
+
+.admin-journals__card-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-journals__card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 13px;
+}
+
+.admin-journals__type,
+.admin-journals__status {
+  padding: 5px 9px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.admin-journals__type {
+  background: #f2eee3;
+  color: #80641e;
+}
+
+.admin-journals__status {
+  background: #edf0ee;
+  color: #59635f;
+}
+
+.admin-journals__status--published {
+  background: #e6f3eb;
+  color: #237447;
+}
+
+.admin-journals__status--draft {
+  background: #f1f0ec;
+  color: #777064;
+}
+
+.admin-journals__status--scheduled {
+  background: #eaf0fa;
+  color: #365b91;
+}
+
+.admin-journals__status--archived {
+  background: #f4e9e9;
+  color: #945252;
+}
+
+.admin-journals__card h3 {
+  margin: 0 0 9px;
+  color: #1f2424;
+  font-size: 1.25rem;
+}
+
+.admin-journals__card-main > p {
+  margin: 0;
+  color: #687371;
+  line-height: 1.6;
+}
+
+.admin-journals__card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  color: #8a9290;
+  font-size: 0.8rem;
+}
+
+.admin-journals__categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.admin-journals__categories span {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #f1f3f1;
+  color: #53605c;
+}
+
+.admin-journals__actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.admin-journals__actions button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #dfe4e1;
+  border-radius: 6px;
+  background: white;
+  color: #52605c;
+  cursor: pointer;
+}
+
+.admin-journals__actions button:hover {
+  border-color: #083c3c;
+  color: #083c3c;
+}
+
+.admin-journals__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 35px;
+  border: 1px dashed #cbd3ce;
+  border-radius: 10px;
+  text-align: center;
+  color: #687371;
+}
+
+.admin-journals__empty h3 {
+  margin: 18px 0 8px;
+  color: #1f2424;
+}
+
+.admin-journals__empty p {
+  margin: 0 0 22px;
+}
+
+.admin-journals__error {
+  color: #b42318;
+}
+
+@media (max-width: 650px) {
+  .admin-journals__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-journals__summary {
+    gap: 9px;
+  }
+
+  .admin-journals__summary > div {
+    padding: 14px;
+  }
+
+  .admin-journals__summary strong {
+    font-size: 1.4rem;
+  }
+
+  .admin-journals__card {
+    padding: 17px;
+  }
+}

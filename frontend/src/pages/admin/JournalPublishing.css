@@ -1,0 +1,139 @@
+.journal-publishing {
+  margin-bottom: 25px;
+  padding: 28px;
+  border: 1px solid #e1e5df;
+  background: #fffefa;
+}
+
+.journal-publishing__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.journal-publishing__heading > div > span {
+  color: #a17c40;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.journal-publishing__heading h3 {
+  margin: 9px 0;
+  color: #183b3b;
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.journal-publishing__heading p,
+.journal-publishing__description,
+.journal-publishing__date {
+  color: #6d7971;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.journal-publishing__status {
+  padding: 7px 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+}
+
+.journal-publishing__status--draft {
+  background: #f0eee8;
+  color: #756b59;
+}
+
+.journal-publishing__status--published {
+  background: #e6f1e8;
+  color: #356b43;
+}
+
+.journal-publishing__status--archived {
+  background: #f5e9e7;
+  color: #984d43;
+}
+
+.journal-publishing__status--scheduled {
+  background: #e9edf5;
+  color: #536a91;
+}
+
+.journal-publishing__date {
+  margin: 18px 0 0;
+}
+
+.journal-publishing__description {
+  margin: 18px 0 0;
+}
+
+.journal-publishing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.journal-publishing__actions button {
+  padding: 11px 18px;
+  border: 1px solid #183b3b;
+  background: #183b3b;
+  color: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.journal-publishing__actions button:hover:not(:disabled) {
+  background: #28504d;
+}
+
+.journal-publishing__actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.journal-publishing__actions .journal-publishing__secondary {
+  background: transparent;
+  color: #315a51;
+}
+
+.journal-publishing__actions
+  .journal-publishing__secondary:hover:not(:disabled) {
+  background: #edf1ec;
+}
+
+.journal-publishing__actions .journal-publishing__archive {
+  border-color: #a65349;
+  background: transparent;
+  color: #a65349;
+}
+
+.journal-publishing__actions .journal-publishing__archive:hover:not(:disabled) {
+  background: #f8eeec;
+}
+
+.journal-publishing__message {
+  margin: 16px 0 0;
+  font-size: 0.88rem;
+}
+
+.journal-publishing__error {
+  color: #a33d35;
+}
+
+.journal-publishing__success {
+  color: #34734a;
+}
+
+@media (max-width: 550px) {
+  .journal-publishing {
+    padding: 22px;
+  }
+
+  .journal-publishing__heading {
+    flex-direction: column;
+  }
+}

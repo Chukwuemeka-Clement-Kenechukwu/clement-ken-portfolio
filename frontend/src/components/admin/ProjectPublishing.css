@@ -1,0 +1,113 @@
+.project-publishing {
+  padding: 28px;
+  border: 1px solid #e5e5df;
+  background: #fffefa;
+}
+
+.project-publishing__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.project-publishing__status > div > span {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: #77786f;
+}
+
+.project-publishing__status h3 {
+  margin: 8px 0 0;
+  color: #173d3a;
+  font-size: 1.35rem;
+}
+
+.project-publishing__badge {
+  padding: 7px 12px;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+}
+
+.project-publishing__badge--draft {
+  background: #efeee9;
+  color: #65655d;
+}
+
+.project-publishing__badge--published {
+  background: #e2eee8;
+  color: #28634a;
+}
+
+.project-publishing__badge--archived {
+  background: #eee8e2;
+  color: #815b3d;
+}
+
+.project-publishing__badge--scheduled {
+  background: #eee9d8;
+  color: #79652e;
+}
+
+.project-publishing__date {
+  margin: 18px 0 0;
+  color: #77786f;
+  font-size: 0.85rem;
+}
+
+.project-publishing__description {
+  margin: 20px 0;
+  color: #77786f;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.project-publishing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid #e5e5df;
+}
+
+.project-publishing__actions button {
+  padding: 11px 17px;
+  border: 1px solid #173d3a;
+  background: #173d3a;
+  color: #fffefa;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s ease;
+}
+
+.project-publishing__actions button:hover:not(:disabled) {
+  background: #24534e;
+}
+
+.project-publishing__actions button:not(:first-child) {
+  background: transparent;
+  color: #173d3a;
+}
+
+.project-publishing__actions button:not(:first-child):hover:not(:disabled) {
+  background: #f0f1eb;
+}
+
+.project-publishing__actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.project-publishing__message {
+  margin: 15px 0;
+  font-size: 0.85rem;
+}
+
+.project-publishing__message--error {
+  color: #a33e35;
+}
+
+.project-publishing__message--success {
+  color: #28634a;
+}

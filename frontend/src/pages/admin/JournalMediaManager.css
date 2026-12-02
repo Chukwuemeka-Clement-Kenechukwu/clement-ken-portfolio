@@ -1,0 +1,190 @@
+.admin-journal-media {
+  padding: 25px;
+  border: 1px solid #dfe4e1;
+  border-radius: 9px;
+  background: white;
+}
+
+.admin-journal-media__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.admin-journal-media__heading h3 {
+  margin: 0 0 7px;
+  color: #1f2424;
+}
+
+.admin-journal-media__heading p {
+  margin: 0;
+  color: #687371;
+  font-size: 0.9rem;
+}
+
+.admin-journal-media__heading > span {
+  color: #083c3c;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.admin-journal-media__attach {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  align-items: end;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 8px;
+  background: #f7f8f5;
+}
+
+.admin-journal-media__attach > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.admin-journal-media__attach label {
+  color: #35413e;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.admin-journal-media__attach select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #d1d9d4;
+  border-radius: 6px;
+  background: white;
+  color: #1f2424;
+  font: inherit;
+}
+
+.admin-journal-media__attach button {
+  padding: 12px 17px;
+  border: none;
+  border-radius: 6px;
+  background: #083c3c;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-journal-media__attach button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.admin-journal-media__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.admin-journal-media__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid #e3e7e4;
+  border-radius: 7px;
+}
+
+.admin-journal-media__preview {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 65px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #eef1ed;
+  color: #53615c;
+}
+
+.admin-journal-media__preview img,
+.admin-journal-media__preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-journal-media__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.admin-journal-media__info strong {
+  overflow: hidden;
+  color: #26312e;
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+}
+
+.admin-journal-media__info span {
+  color: #8a9290;
+  font-size: 0.75rem;
+}
+
+.admin-journal-media__actions {
+  display: flex;
+  gap: 5px;
+}
+
+.admin-journal-media__actions button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #dfe4e1;
+  border-radius: 5px;
+  background: white;
+  color: #53615c;
+  cursor: pointer;
+}
+
+.admin-journal-media__actions button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.admin-journal-media__empty {
+  margin: 20px 0 0;
+  color: #87918d;
+  font-size: 0.9rem;
+}
+
+.admin-journal-media__error {
+  color: #b42318;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+  .admin-journal-media {
+    padding: 17px;
+  }
+
+  .admin-journal-media__attach {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-journal-media__attach button {
+    width: 100%;
+  }
+
+  .admin-journal-media__item {
+    flex-wrap: wrap;
+  }
+
+  .admin-journal-media__actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

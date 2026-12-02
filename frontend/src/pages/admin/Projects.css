@@ -1,0 +1,484 @@
+/* Page heading */
+
+/* Projects page */
+.admin-projects {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+/* Page heading */
+.admin-projects__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 35px;
+}
+
+.admin-projects__heading span {
+  display: block;
+  margin-bottom: 10px;
+  color: #a18a54;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.admin-projects__heading h2 {
+  margin: 0;
+  color: #183c39;
+  font-size: 30px;
+  font-weight: 650;
+  letter-spacing: -0.8px;
+}
+
+.admin-projects__heading p {
+  max-width: 520px;
+  margin: 9px 0 0;
+  color: #777f7c;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* New project button */
+.admin-projects__heading > button {
+  flex-shrink: 0;
+  padding: 12px 19px;
+  border: 1px solid #103c39;
+  border-radius: 7px;
+  background: #103c39;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admin-projects__heading > button:hover {
+  background: #174d48;
+}
+
+/* Projects content container */
+.admin-projects__content {
+  padding: 25px;
+  border: 1px solid #e9e8e1;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.admin-projects__content-heading {
+  margin-bottom: 25px;
+}
+
+.admin-projects__content-heading h3 {
+  margin: 0;
+  color: #263d39;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.admin-projects__content-heading p {
+  margin: 6px 0 0;
+  color: #858b87;
+  font-size: 12px;
+}
+
+/* Project list */
+.admin-projects__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* Individual project card */
+.admin-projects__card {
+  min-width: 0;
+  min-height: 320px;
+  padding: 22px;
+  border: 1px solid #eae9e3;
+  border-radius: 10px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.admin-projects__card:hover {
+  border-color: #d4dcd6;
+  box-shadow: 0 8px 24px rgba(16, 60, 57, 0.06);
+  transform: translateY(-2px);
+}
+
+/* Card top section */
+.admin-projects__card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.admin-projects__card-top h3 {
+  margin: 0;
+  color: #183c39;
+  font-size: 16px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.admin-projects__slug {
+  display: inline-block;
+  margin-top: 7px;
+  color: #929994;
+  font-size: 11px;
+}
+
+/* Status and featured badges */
+.admin-projects__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.admin-projects__status,
+.admin-projects__featured {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.admin-projects__status {
+  background: #f0f1ed;
+  color: #626c66;
+}
+
+.admin-projects__status--draft {
+  background: #f5f0e5;
+  color: #98763b;
+}
+
+.admin-projects__status--published {
+  background: #e8f2ec;
+  color: #34744e;
+}
+
+.admin-projects__status--scheduled {
+  background: #eaf0f7;
+  color: #496b91;
+}
+
+.admin-projects__status--archived {
+  background: #f0eeee;
+  color: #777;
+}
+
+.admin-projects__featured {
+  background: #f7f1e3;
+  color: #9a804b;
+}
+
+/* Project description */
+.admin-projects__description {
+  margin: 19px 0;
+  color: #737d77;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* Technologies */
+.admin-projects__technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 20px;
+}
+
+.admin-projects__technologies span {
+  padding: 6px 9px;
+  border: 1px solid #e9ece7;
+  border-radius: 5px;
+  background: #f8f9f6;
+  color: #596a62;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* Card footer */
+.admin-projects__card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 15px;
+  border-top: 1px solid #efefeb;
+  margin-top: auto;
+}
+
+.admin-projects__card-footer > span {
+  color: #929994;
+  font-size: 10px;
+}
+
+.admin-projects__card-footer > div {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-projects__card-footer button {
+  padding: 7px 11px;
+  border: 1px solid #e5e8e3;
+  border-radius: 5px;
+  background: #fff;
+  color: #52635b;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-projects__card-footer button:first-child:hover {
+  border-color: #103c39;
+  background: #103c39;
+  color: #fff;
+}
+
+.admin-projects__card-footer button:last-child {
+  color: #a34e49;
+}
+
+.admin-projects__card-footer button:last-child:hover {
+  border-color: #f0d8d5;
+  background: #fbf0ef;
+}
+
+/* Expandable */
+.admin-projects__description-wrapper {
+  margin: 19px 0;
+}
+
+.admin-projects__description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin: 0;
+  color: #737d77;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.admin-projects__description--expanded {
+  display: block;
+  overflow: visible;
+}
+
+.admin-projects__description-toggle {
+  margin-top: 7px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #987b43;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-projects__description-toggle:hover {
+  color: #103c39;
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+  .admin-projects__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .admin-projects__list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Empty state */
+.admin-projects__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 65px 20px;
+  text-align: center;
+  border: 1px dashed #dcded6;
+  border-radius: 9px;
+  background: #fbfbf8;
+}
+
+.admin-projects__empty h3 {
+  margin: 0;
+  color: #183c39;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.admin-projects__empty p {
+  max-width: 380px;
+  margin: 10px 0 20px;
+  color: #858b87;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.admin-projects__empty button {
+  padding: 10px 16px;
+  border: 1px solid #103c39;
+  border-radius: 6px;
+  background: #103c39;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-projects__empty button:hover {
+  background: #174d48;
+}
+
+/* Loading and error messages */
+.admin-projects__content > p {
+  padding: 15px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.admin-projects__content > p[role="alert"] {
+  border: 1px solid #f0d8d5;
+  background: #fbf0ef;
+  color: #a34e49;
+}
+
+/* Delete confirmation modal */
+.admin-projects__modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 31, 29, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.admin-projects__modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  border: 1px solid #eae9e3;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  animation: projectModalAppear 0.2s ease-out;
+}
+
+.admin-projects__modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: #fbefed;
+  color: #a34e49;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.admin-projects__modal h3 {
+  margin: 0;
+  color: #183c39;
+  font-size: 19px;
+}
+
+.admin-projects__modal > p {
+  margin: 12px 0 24px;
+  color: #737d77;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.admin-projects__modal > p strong {
+  color: #344b43;
+}
+
+.admin-projects__modal-error {
+  padding: 10px;
+  border: 1px solid #f0d8d5;
+  border-radius: 6px;
+  background: #fbf0ef;
+  color: #a34e49 !important;
+}
+
+.admin-projects__modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.admin-projects__modal-actions button {
+  padding: 10px 15px;
+  border: 1px solid #e5e8e3;
+  border-radius: 6px;
+  background: #fff;
+  color: #52635b;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-projects__modal-actions button:first-child:hover {
+  background: #f5f6f2;
+}
+
+.admin-projects__modal-actions button:last-child {
+  border-color: #a34e49;
+  background: #a34e49;
+  color: #fff;
+}
+
+.admin-projects__modal-actions button:last-child:hover {
+  border-color: #873e3a;
+  background: #873e3a;
+}
+
+.admin-projects__modal-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@keyframes projectModalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

@@ -1,0 +1,33 @@
+.content-like-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 17px;
+  border: 1px solid #d9dedb;
+  border-radius: 30px;
+  background: transparent;
+  color: #315b52;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.content-like-button:hover:not(:disabled) {
+  border-color: #315b52;
+  background: #f2f6f3;
+}
+
+.content-like-button.liked {
+  color: #a45d57;
+  border-color: #e5c9c5;
+  background: #fcf5f4;
+}
+
+.content-like-button:disabled {
+  cursor: default;
+}
+
+.content-like-count {
+  font-weight: 600;
+}

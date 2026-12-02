@@ -1,0 +1,230 @@
+.admin-project-media {
+  margin-top: 32px;
+  padding: 28px;
+  border: 1px solid #e5e1d8;
+  border-radius: 8px;
+  background: #fffefa;
+}
+
+.admin-project-media__heading,
+.admin-project-media__library-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.admin-project-media__heading h3,
+.admin-project-media__library-heading h4 {
+  margin: 0;
+  color: #173f3b;
+}
+
+.admin-project-media__heading p {
+  margin: 8px 0 0;
+  color: #77766f;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.admin-project-media__heading > button,
+.admin-project-media__card button {
+  padding: 10px 16px;
+  border: 1px solid #174b45;
+  border-radius: 4px;
+  background: #174b45;
+  color: #fffefa;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admin-project-media__heading > button:hover,
+.admin-project-media__card button:hover:not(:disabled) {
+  background: #103b36;
+}
+
+.admin-project-media button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.admin-project-media__attached {
+  margin-top: 28px;
+}
+
+.admin-project-media__attached h4 {
+  margin-bottom: 16px;
+  color: #343d39;
+}
+
+.admin-project-media__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.admin-project-media__card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e5e1d8;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.admin-project-media__card > img,
+.admin-project-media__card > video {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  background: #f0eee8;
+}
+
+.admin-project-media__card > audio {
+  display: block;
+  width: calc(100% - 20px);
+  margin: 55px 10px;
+}
+
+.admin-project-media__card > div {
+  padding: 14px;
+}
+
+.admin-project-media__card span {
+  display: inline-block;
+  color: #94783e;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.admin-project-media__card p {
+  margin: 8px 0 12px;
+  color: #686b65;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.admin-project-media__card a {
+  display: inline-block;
+  margin: 14px;
+  color: #174b45;
+}
+
+.admin-project-media__library {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e1d8;
+}
+
+.admin-project-media__library-heading {
+  margin-bottom: 18px;
+}
+
+.admin-project-media__library-heading button {
+  padding: 7px 12px;
+  border: 1px solid #d8d3c8;
+  border-radius: 4px;
+  background: transparent;
+  color: #555b55;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .admin-project-media {
+    padding: 16px;
+    margin-top: 24px;
+  }
+
+  .admin-project-media__heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .admin-project-media__grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+    gap: 10px;
+  }
+
+  .admin-project-media__card > img,
+  .admin-project-media__card > video {
+    height: 115px;
+  }
+
+  .admin-project-media__card > div {
+    padding: 10px;
+  }
+}
+
+.admin-project-media__detach {
+  padding: 8px 12px;
+  border: 1px solid #b65c50;
+  border-radius: 4px;
+  background: transparent;
+  color: #a34439;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admin-project-media__detach:hover:not(:disabled) {
+  background: #f9eeeb;
+}
+
+.admin-project-media__role-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #77766f;
+  font-size: 0.78rem;
+}
+
+.admin-project-media__card select {
+  width: 100%;
+  padding: 2px;
+  /* padding: 8px 10px; */
+  border: 1px solid #d8d3c8;
+  border-radius: 4px;
+  background: #fffefa;
+  color: #343d39;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.admin-project-media__card select:focus {
+  outline: 2px solid #94783e;
+  outline-offset: 2px;
+}
+
+.admin-project-media__ordering {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.admin-project-media__ordering button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #d8d3c8;
+  border-radius: 4px;
+  background: transparent;
+  color: #174b45;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admin-project-media__ordering button:hover:not(:disabled) {
+  background: #f0eee8;
+}
+
+.admin-project-media__ordering button:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}

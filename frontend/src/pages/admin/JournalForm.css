@@ -1,0 +1,38 @@
+.admin-journal-form .admin-new-article__field select {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #9aa5a5;
+  border-radius: 7px;
+  background: white;
+  color: #1f2424;
+  font: inherit;
+  outline: none;
+}
+
+.admin-journal-form .admin-new-article__field select:focus {
+  border-color: #083c3c;
+}
+
+.journal-optional {
+  color: #89918e;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.admin-journal-form .admin-new-article__editor-content .ProseMirror {
+  min-height: 350px;
+  padding: 20px;
+  outline: none;
+  line-height: 1.8;
+}
+
+.admin-journal-form .admin-new-article__editor-content .ProseMirror p {
+  margin: 0 0 15px;
+}
+
+.admin-journal-form .admin-new-article__editor-content .ProseMirror blockquote {
+  margin: 20px 0;
+  padding-left: 18px;
+  border-left: 3px solid #b8860b;
+  color: #596663;
+}

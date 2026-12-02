@@ -1,0 +1,334 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ContentStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum CategoryType {
+  PROJECT
+  ARTICLE
+  JOURNAL
+}
+
+enum WritingType {
+  POETRY
+  REFLECTION
+  ESSAY
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  AUDIO
+  DOCUMENT
+}
+
+enum MediaRole {
+  COVER
+  HERO
+  GALLERY
+  INLINE
+}
+
+model Admin {
+  id           String   @id @default(uuid()) @db.Uuid
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions AdminSession[]
+}
+
+model AdminSession {
+  id        String    @id @default(uuid()) @db.Uuid
+  adminId   String    @db.Uuid
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  admin Admin @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([adminId])
+  @@index([expiresAt])
+}
+
+model SiteSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model Project {
+  id            String   @id @default(uuid()) @db.Uuid
+  title         String
+  slug          String   @unique
+  description   String   @db.Text
+  technologies  String[]
+  repositoryUrl String?
+  liveUrl       String?
+  featured      Boolean  @default(false)
+
+  status      ContentStatus @default(DRAFT)
+  publishedAt DateTime?
+  scheduledAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  caseStudy       CaseStudy?
+  media           ProjectMedia[]
+  categories      ProjectCategory[]
+  relatedArticles Article[]         @relation("RelatedProjectArticles")
+
+  @@index([status, publishedAt])
+  @@index([featured])
+}
+
+model CaseStudy {
+  id        String   @id @default(uuid()) @db.Uuid
+  projectId String   @unique @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project  Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  sections CaseStudySection[]
+}
+
+model CaseStudySection {
+  id          String @id @default(uuid()) @db.Uuid
+  caseStudyId String @db.Uuid
+  title       String
+  content     Json
+  position    Int
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  caseStudy CaseStudy @relation(fields: [caseStudyId], references: [id], onDelete: Cascade)
+  media CaseStudySectionMedia[]
+
+  @@unique([caseStudyId, position])
+  @@index([caseStudyId])
+}
+
+model Article {
+  id       String  @id @default(uuid()) @db.Uuid
+  title    String
+  slug     String  @unique
+  subtitle String?
+  excerpt  String? @db.Text
+  content  Json
+
+  likes ArticleLike[]
+
+  readingTimeMinutes Int?
+
+  projectId      String? @db.Uuid
+  seoTitle       String?
+  seoDescription String?
+
+  status      ContentStatus @default(DRAFT)
+  publishedAt DateTime?
+  scheduledAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project    Project?          @relation("RelatedProjectArticles", fields: [projectId], references: [id], onDelete: SetNull)
+  media      ArticleMedia[]
+  categories ArticleCategory[]
+
+  @@index([status, publishedAt])
+  @@index([projectId])
+}
+
+model JournalEntry {
+  id          String      @id @default(uuid()) @db.Uuid
+  title       String?
+  slug        String      @unique
+  excerpt     String?     @db.Text
+  writingType WritingType
+  content     Json
+
+  likes JournalLike[]
+
+  seoTitle       String?
+  seoDescription String?
+
+  status      ContentStatus @default(DRAFT)
+  publishedAt DateTime?
+  scheduledAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  media      JournalMedia[]
+  categories JournalCategory[]
+
+  @@index([status, publishedAt])
+  @@index([writingType])
+}
+
+model Category {
+  id        String       @id @default(uuid()) @db.Uuid
+  name      String
+  slug      String
+  type      CategoryType
+  createdAt DateTime     @default(now())
+
+  projects ProjectCategory[]
+  articles ArticleCategory[]
+  journals JournalCategory[]
+
+  @@unique([slug, type])
+  @@unique([name, type])
+}
+
+model Media {
+  id        String    @id @default(uuid()) @db.Uuid
+  publicId  String    @unique
+  url       String
+  type      MediaType
+  mimeType  String?
+  format    String?
+  width     Int?
+  height    Int?
+  sizeBytes Int?
+  altText   String?
+  caption   String?
+
+  createdAt DateTime @default(now())
+
+  projects ProjectMedia[]
+  articles ArticleMedia[]
+  journals JournalMedia[]
+  caseStudySections CaseStudySectionMedia[]
+}
+
+model ProjectMedia {
+  projectId String    @db.Uuid
+  mediaId   String    @db.Uuid
+  role      MediaRole @default(GALLERY)
+  position  Int       @default(0)
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  media   Media   @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, mediaId])
+  @@index([mediaId])
+}
+
+model ArticleMedia {
+  articleId String    @db.Uuid
+  mediaId   String    @db.Uuid
+  role      MediaRole @default(INLINE)
+  position  Int       @default(0)
+
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  media   Media   @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@id([articleId, mediaId])
+  @@index([mediaId])
+}
+
+model JournalMedia {
+  journalId String    @db.Uuid
+  mediaId   String    @db.Uuid
+  role      MediaRole @default(INLINE)
+  position  Int       @default(0)
+
+  journal JournalEntry @relation(fields: [journalId], references: [id], onDelete: Cascade)
+  media   Media        @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@id([journalId, mediaId])
+  @@index([mediaId])
+}
+
+model CaseStudySectionMedia {
+  sectionId String @db.Uuid
+  mediaId   String @db.Uuid
+  position  Int    @default(0)
+
+  section CaseStudySection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  media   Media             @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@id([sectionId, mediaId])
+  @@unique([sectionId, position])
+  @@index([mediaId])
+}
+
+model ProjectCategory {
+  projectId  String @db.Uuid
+  categoryId String @db.Uuid
+
+  project  Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, categoryId])
+  @@index([categoryId])
+}
+
+model ArticleCategory {
+  articleId  String @db.Uuid
+  categoryId String @db.Uuid
+
+  article  Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([articleId, categoryId])
+  @@index([categoryId])
+}
+
+model JournalCategory {
+  journalId  String @db.Uuid
+  categoryId String @db.Uuid
+
+  journal  JournalEntry @relation(fields: [journalId], references: [id], onDelete: Cascade)
+  category Category     @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([journalId, categoryId])
+  @@index([categoryId])
+}
+
+model ArticleLike {
+  id        String   @id @default(uuid()) @db.Uuid
+  articleId String   @db.Uuid
+  visitorId String   @db.Uuid
+  createdAt DateTime @default(now())
+
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@unique([articleId, visitorId])
+  @@index([visitorId])
+}
+
+model JournalLike {
+  id        String   @id @default(uuid()) @db.Uuid
+  journalId String   @db.Uuid
+  visitorId String   @db.Uuid
+  createdAt DateTime @default(now())
+
+  journal JournalEntry @relation(fields: [journalId], references: [id], onDelete: Cascade)
+
+  @@unique([journalId, visitorId])
+  @@index([visitorId])
+}
