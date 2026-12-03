@@ -1,10 +1,17 @@
 import { loginAdmin, logoutAdmin } from "../services/auth.service.js";
 
+const sessionCookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  maxAge: 30 * 24 * 60 * 60 * 1000,
+  path: "/",
+};
+
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // Validdate the request data
     if (
       typeof email !== "string" ||
       typeof password !== "string" ||
@@ -17,17 +24,10 @@ export const login = async (req, res) => {
       });
     }
 
-    // Authenticate administrator.
     const result = await loginAdmin(email, password);
 
-    // Set session token in an HTTP-Only cookie.
-    res.cookie("portfolio_session", result.sessionToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: 30 * 24 * 60 * 60 * 1000,
-      path: "/",
-    });
+    res.cookie("portfolio_session", result.sessionToken, sessionCookieOptions);
+
     return res.status(200).json({
       success: true,
       message: "Login successful.",
@@ -53,14 +53,12 @@ export const login = async (req, res) => {
 
 export const logout = async (req, res) => {
   try {
-    // Revoke the current administrator session.
     await logoutAdmin(req.session.id);
 
-    // Clear the session cookie.
     res.clearCookie("portfolio_session", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       path: "/",
     });
 
