@@ -49,6 +49,36 @@
   white-space: pre-line;
 }
 
+.about-hero-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+
+.about-hero-layout--with-image {
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 65px;
+}
+
+.about-hero-text {
+  min-width: 0;
+}
+
+.about-profile-image {
+  width: 100%;
+  height: 370px;
+  padding: 9px;
+  border: 1px solid #d4b477;
+}
+
+.about-profile-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 /* CONTENT */
 
 .about-content {
@@ -281,6 +311,16 @@
   .about-contact h2 {
     font-size: 1.8rem;
   }
+
+  .about-hero-layout--with-image {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-profile-image {
+    width: min(100%, 300px);
+    height: 340px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -302,5 +342,10 @@
 
   .about-detail-card {
     padding: 28px 24px;
+  }
+
+  .about-profile-image {
+    width: min(100%, 260px);
+    height: 300px;
   }
 }

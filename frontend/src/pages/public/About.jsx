@@ -74,17 +74,32 @@ const About = () => {
   return (
     <main className="about-page">
       <section className="about-hero">
-        <div className="about-container">
-          <span className="about-eyebrow">A LITTLE ABOUT ME</span>
+        <div
+          className={`about-container about-hero-layout${
+            about?.profileImageUrl ? " about-hero-layout--with-image" : ""
+          }`}
+        >
+          <div className="about-hero-text">
+            <span className="about-eyebrow">A LITTLE ABOUT ME</span>
 
-          <h1>
-            Building with purpose.
-            <br />
-            <span>Learning through creation.</span>
-          </h1>
+            <h1>
+              Building with purpose.
+              <br />
+              <span>Learning through creation.</span>
+            </h1>
 
-          {about?.introduction && (
-            <p className="about-introduction">{about.introduction}</p>
+            {about?.introduction && (
+              <p className="about-introduction">{about.introduction}</p>
+            )}
+          </div>
+
+          {about?.profileImageUrl && (
+            <div className="about-profile-image">
+              <img
+                src={about.profileImageUrl}
+                alt={about.profileImageAltText || "Profile photograph"}
+              />
+            </div>
           )}
         </div>
       </section>

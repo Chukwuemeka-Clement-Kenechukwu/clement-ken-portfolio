@@ -11,9 +11,12 @@ import {
   CheckCircle2,
   AlertCircle,
   LoaderCircle,
+  ImagePlus,
+  X,
 } from "lucide-react";
 
 import { settingsApi } from "../../services/settingsService.js";
+import { mediaApi } from "../../services/mediaService.js";
 import "./Settings.css";
 
 const settingsSections = [
@@ -66,6 +69,8 @@ const defaultSettings = {
 
   profile: {
     profileImageUrl: "",
+    profileImageMediaId: "",
+    profileImageAltText: "Profile photograph",
     professionalStatus: "OPEN_TO_OPPORTUNITIES",
     availabilityStatus: "AVAILABLE",
     availabilityMessage: "",
@@ -94,6 +99,7 @@ const defaultSettings = {
     showLatestJournal: true,
     showTechnicalArticles: true,
   },
+
   about: {
     introduction: "",
     personalStory: "",
@@ -111,6 +117,13 @@ const Settings = () => {
   const [isSaving, setIsSaving] = useState(false);
 
   const [message, setMessage] = useState(null);
+
+  // MEDIA LIBRARY STATE
+  const [mediaItems, setMediaItems] = useState([]);
+  const [isLoadingMedia, setIsLoadingMedia] = useState(false);
+  const [mediaError, setMediaError] = useState("");
+  const [isMediaPickerOpen, setIsMediaPickerOpen] = useState(false);
+  const [hasLoadedMedia, setHasLoadedMedia] = useState(false);
 
   // LOAD SETTINGS
   useEffect(() => {
@@ -145,6 +158,29 @@ const Settings = () => {
     loadSettings();
   }, []);
 
+  // LOAD MEDIA LIBRARY WHEN PROFILE SECTION IS OPENED
+  useEffect(() => {
+    if (activeSection !== "profile" || hasLoadedMedia) return;
+
+    const loadMedia = async () => {
+      setIsLoadingMedia(true);
+      setMediaError("");
+
+      try {
+        const response = await mediaApi.getAll();
+
+        setMediaItems(response.media || []);
+        setHasLoadedMedia(true);
+      } catch (error) {
+        setMediaError(error.message || "Unable to load Media Library.");
+      } finally {
+        setIsLoadingMedia(false);
+      }
+    };
+
+    loadMedia();
+  }, [activeSection, hasLoadedMedia]);
+
   // UPDATE A FIELD
   const handleChange = (field, value) => {
     setSettings((previous) => ({
@@ -154,6 +190,42 @@ const Settings = () => {
         [field]: value,
       },
     }));
+  };
+
+  // SELECT PROFILE IMAGE FROM MEDIA LIBRARY
+  const handleSelectProfileImage = (media) => {
+    setSettings((previous) => ({
+      ...previous,
+      profile: {
+        ...previous.profile,
+        profileImageUrl: media.url,
+        profileImageMediaId: media.id,
+        profileImageAltText: media.altText || "Profile photograph",
+      },
+    }));
+
+    setIsMediaPickerOpen(false);
+    setMessage(null);
+  };
+
+  // REMOVE PROFILE IMAGE
+  const handleRemoveProfileImage = () => {
+    setSettings((previous) => ({
+      ...previous,
+      profile: {
+        ...previous.profile,
+        profileImageUrl: "",
+        profileImageMediaId: "",
+        profileImageAltText: "Profile photograph",
+      },
+    }));
+
+    setMessage(null);
+  };
+
+  // RETRY LOADING MEDIA
+  const handleRetryMedia = () => {
+    setHasLoadedMedia(false);
   };
 
   // SAVE CURRENT SETTINGS GROUP
@@ -252,6 +324,139 @@ const Settings = () => {
     </div>
   );
 
+  // PROFILE IMAGE SECTION
+  const renderProfileImage = () => {
+    const profile = settings.profile;
+
+    const imageItems = mediaItems.filter(
+      (item) => item.type === "IMAGE" && item.url,
+    );
+
+    return (
+      <>
+        <div className="settings-field">
+          <label>Profile picture</label>
+
+          <div className="settings-profile-image">
+            {profile.profileImageUrl ? (
+              <img
+                src={profile.profileImageUrl}
+                alt={profile.profileImageAltText || "Profile photograph"}
+                className="settings-profile-image__preview"
+              />
+            ) : (
+              <div className="settings-profile-image__placeholder">
+                <UserRound size={30} />
+                <span>No profile picture selected</span>
+              </div>
+            )}
+
+            <div className="settings-profile-image__actions">
+              <button
+                type="button"
+                className="settings-image-button"
+                onClick={() => {
+                  setIsMediaPickerOpen((previous) => !previous);
+                  setMessage(null);
+                }}
+              >
+                <ImagePlus size={16} />
+                {profile.profileImageUrl
+                  ? "Change picture"
+                  : "Choose from Media Library"}
+              </button>
+
+              {profile.profileImageUrl && (
+                <button
+                  type="button"
+                  className="settings-image-remove"
+                  onClick={handleRemoveProfileImage}
+                >
+                  <X size={15} />
+                  Remove picture
+                </button>
+              )}
+            </div>
+          </div>
+
+          <small>
+            Select a picture you've already uploaded to your Media Library.
+          </small>
+        </div>
+
+        {isMediaPickerOpen && (
+          <div className="settings-media-picker">
+            <div className="settings-media-picker__header">
+              <div>
+                <h4>Select a profile picture</h4>
+                <p>Choose an image from your existing Media Library.</p>
+              </div>
+
+              <button
+                type="button"
+                aria-label="Close Media Library"
+                onClick={() => setIsMediaPickerOpen(false)}
+              >
+                <X size={17} />
+              </button>
+            </div>
+
+            {isLoadingMedia ? (
+              <div className="settings-media-message">
+                <LoaderCircle size={17} className="settings-spinner" /> Loading
+                images...
+              </div>
+            ) : mediaError ? (
+              <div className="settings-media-message settings-media-error">
+                <p>{mediaError}</p>
+
+                <button type="button" onClick={handleRetryMedia}>
+                  Try again
+                </button>
+              </div>
+            ) : imageItems.length === 0 ? (
+              <div className="settings-media-message">
+                No images found in your Media Library. Upload an image first.
+              </div>
+            ) : (
+              <div className="settings-media-grid">
+                {imageItems.map((media) => {
+                  const isSelected =
+                    profile.profileImageMediaId === media.id ||
+                    (!profile.profileImageMediaId &&
+                      profile.profileImageUrl === media.url);
+
+                  return (
+                    <button
+                      key={media.id}
+                      type="button"
+                      className={`settings-media-item ${
+                        isSelected ? "settings-media-item--selected" : ""
+                      }`}
+                      onClick={() => handleSelectProfileImage(media)}
+                      title={
+                        media.originalName || media.altText || "Select image"
+                      }
+                    >
+                      <img
+                        src={media.url}
+                        alt={media.altText || "Media library image"}
+                      />
+
+                      <span>
+                        {media.originalName || media.altText || "Image"}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+      </>
+    );
+  };
+
   const renderSectionFields = () => {
     switch (activeSection) {
       case "general":
@@ -296,13 +501,7 @@ const Settings = () => {
       case "profile":
         return (
           <>
-            {renderInput({
-              label: "Profile image URL",
-              name: "profileImageUrl",
-              placeholder: "https://...",
-              type: "url",
-              hint: "We'll connect this to your Media Library later.",
-            })}
+            {renderProfileImage()}
 
             <div className="settings-form-grid">
               {renderSelect({

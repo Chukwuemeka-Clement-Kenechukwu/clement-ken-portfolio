@@ -43,7 +43,7 @@ const deleteFromCloudinary = (publicId, fileType) => {
   });
 };
 
-// Upload media and save it's database record
+// Upload media and save its database record
 export const uploadMedia = async (file, fileType) => {
   let cloudinaryResult;
 
@@ -156,13 +156,35 @@ export const deleteMedia = async (mediaId) => {
     throw error;
   }
 
-  // 4. Delete the asset from Cloudinary.
+  // 4. Check whether this media is the selected profile picture.
+  const profileSetting = await prisma.siteSetting.findUnique({
+    where: {
+      key: "profile",
+    },
+  });
+
+  const profile = profileSetting?.value || {};
+
+  const isProfileImage =
+    profile.profileImageMediaId === mediaId ||
+    profile.profileImageUrl === media.url;
+
+  if (isProfileImage) {
+    const error = new Error(
+      "This image is currently being used as your profile picture. Select another image or remove it from your profile settings before deleting it.",
+    );
+
+    error.code = "MEDIA_IN_USE";
+    throw error;
+  }
+
+  // 5. Delete the asset from Cloudinary.
   const cloudinaryResult = await deleteFromCloudinary(
     media.publicId,
     media.type,
   );
 
-  // 5. Remove the database record.
+  // 6. Remove the database record.
   await prisma.media.delete({
     where: {
       id: mediaId,
